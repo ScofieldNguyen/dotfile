@@ -1,0 +1,73 @@
+# Alacritty Blue Theme - Matches Neovim colorscheme
+# To use: add this to your alacritty.toml under [colors] section
+
+[colors]
+# Primary colors
+[colors.primary]
+background = '#010080'  # Classic blue background
+foreground = '#FFFFFF'  # White foreground
+
+# Normal colors
+[colors.normal]
+black   = '#000000'
+red     = '#AA0000'
+green   = '#00AA00'
+yellow  = '#AAAA00'
+blue    = '#00AAFF'
+magenta = '#AA00AA'
+cyan    = '#00AAAA'
+white   = '#DDDDDD'
+
+# Bright colors
+[colors.bright]
+black   = '#555555'
+red     = '#FF5555'
+green   = '#55FF55'
+yellow  = '#FFFF55'
+blue    = '#88CCFF'
+magenta = '#FF55FF'
+cyan    = '#55FFFF'
+white   = '#FFFFFF'
+
+# Cursor colors
+[colors.cursor]
+text   = '#0000AA'  # Background color
+cursor = '#FFFFFF'  # Foreground color
+
+# Selection colors
+[colors.selection]
+text       = '#FFFFFF'
+background = '#000077'
+
+# Search colors
+[colors.search.matches]
+foreground = '#0000AA'
+background = '#FFFF55'
+
+[colors.search.focused_match]
+foreground = '#0000AA'
+background = '#FF5555'
+
+# Line indicator (when using --print-events)
+[colors.line_indicator]
+foreground = 'None'
+background = 'None'
+
+# Footer bar (when using --print-events)
+[colors.footer_bar]
+foreground = '#AAAAAA'
+background = '#000000'
+
+# Hints (URL highlighting)
+[colors.hints.start]
+foreground = '#0000AA'
+background = '#FFFF55'
+
+[colors.hints.end]
+foreground = '#0000AA'
+background = '#AAAAAA'
+
+# Vi mode cursor colors
+[colors.vi_mode_cursor]
+text   = '#0000AA'
+cursor = '#55FFFF'

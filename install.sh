@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Dotfiles installation script
-# Installs configurations for: zsh, alacritty, aerospace, nvim
+# Installs configurations for: zsh, alacritty, aerospace, nvim, tmux
 
 set -e
 
@@ -58,6 +58,11 @@ if [ -d "$DOTFILES_DIR/nvim" ]; then
     backup_and_link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim" "nvim config"
 fi
 
+# Install tmux config (oh-my-tmux)
+if [ -d "$DOTFILES_DIR/tmux" ]; then
+    backup_and_link "$DOTFILES_DIR/tmux" "$HOME/.tmux" "tmux config"
+fi
+
 echo ""
 echo -e "${GREEN}✨ Installation complete!${NC}"
 echo ""
@@ -69,5 +74,5 @@ echo "🔄 To update dotfiles:"
 echo "  cd $DOTFILES_DIR && git add . && git commit -m 'Update configs'"
 echo ""
 echo "⚡ To restore from backup:"
-echo "  rm ~/.zshrc ~/.config/{alacritty,aerospace,nvim}"
+echo "  rm ~/.zshrc ~/.config/{alacritty,aerospace,nvim} ~/.tmux"
 echo "  cp -r $BACKUP_DIR/* ~/"

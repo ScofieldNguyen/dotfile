@@ -18,7 +18,6 @@ require("lazy").setup({
 	{ import = "plugin.colorscheme" },
 	{ import = "plugin.treesitter" },
 	{ import = "plugin.telescope" },
-	{ import = "plugin.indent-blankline" },
 	{ import = "plugin.lsp" },
 	{ import = "plugin.completion" },
 	{ import = "plugin.windsurf" },

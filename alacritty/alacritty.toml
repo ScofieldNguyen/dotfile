@@ -4,7 +4,7 @@ normal = { family = "ComicShannsMono Nerd Font", style = "Regular" }
 
 [general]
 import = [
-    "~/.config/alacritty/themes/themes/gruvbox.toml"
+    "~/.config/alacritty/themes/themes/tokyo_night.toml"
 ]
 
 [window]

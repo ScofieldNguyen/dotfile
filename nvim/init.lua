@@ -4,4 +4,4 @@ require("config.autocmds")
 require("plugin")
 
 -- Default colorscheme
-vim.cmd([[colorscheme gruvbox]])
+vim.cmd([[colorscheme tokyonight]])

@@ -156,7 +156,7 @@ export PATH="/opt/homebrew/opt/openssl@1.1/bin:$PATH"
 export PATH="/opt/homebrew/opt/curl/bin:$PATH"
 
 # configure zoxide
-# eval "$(zoxide init zsh)"
+eval "$(zoxide init zsh)"
 # alias cd="z"
 
 export PATH="/opt/homebrew/opt/binutils/bin:$PATH"

@@ -163,6 +163,7 @@ export PATH="/opt/homebrew/opt/binutils/bin:$PATH"
 
 alias v="NVIM_APPNAME=nvim-2026 nvim"
 alias docker-stop-all="docker stop $(docker ps -a -q)"
+alias homelab="xfreerdp /u:scofieldnguyen /v:192.168.1.5 /size:1024x768 +clipboard /cert:ignore"
 
 # opencode
 export PATH=/Users/scofieldnguyen/.opencode/bin:$PATH

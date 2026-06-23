@@ -25,9 +25,13 @@ keymap.set("n", "<C-p>", "<cmd>Telescope find_files<cr>", { desc = "Find files" 
 keymap.set("n", "<leader>sf", "<cmd>Telescope live_grep<cr>", { desc = "Live grep" })
 keymap.set("n", "<leader>sb", "<cmd>Telescope buffers<cr>", { desc = "Find buffers" })
 keymap.set("n", "<leader>sh", "<cmd>Telescope help_tags<cr>", { desc = "Help tags" })
+keymap.set("n", "<leader>ss", "<cmd>Telescope lsp_document_symbols<cr>", { desc = "Document symbols" })
+keymap.set("n", "<leader>sS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", { desc = "Workspace symbols" })
 
 -- LSP
 keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
+keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
+keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Go to implementation" })
 keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
 keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code actions" })
 keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename" })
@@ -91,6 +95,11 @@ keymap.set("n", "<leader>gb", "<cmd>Gitsigns blame_line<cr>", { desc = "Git blam
 keymap.set("n", "<leader>gd", "<cmd>Gitsigns diffthis<cr>", { desc = "Git diff" })
 keymap.set("n", "]c", "<cmd>Gitsigns next_hunk<cr>", { desc = "Next git hunk" })
 keymap.set("n", "[c", "<cmd>Gitsigns prev_hunk<cr>", { desc = "Previous git hunk" })
+
+-- Bufferline
+keymap.set("n", "<S-h>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Previous buffer" })
+keymap.set("n", "<S-l>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next buffer" })
+keymap.set("n", "<leader>x", "<cmd>bd<cr>", { desc = "Close buffer" })
 
 -- paste without losing content
 vim.keymap.set("x", "p", '"_dP', { noremap = true, silent = true })

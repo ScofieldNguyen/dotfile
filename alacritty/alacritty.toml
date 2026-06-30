@@ -1,6 +1,5 @@
 [font]
 size = 13.0
-normal = { family = "ComicShannsMono Nerd Font", style = "Regular" }
 
 [general]
 import = [
@@ -12,6 +11,5 @@ padding.x = 10
 padding.y = 10
 
 decorations = "buttonless"
-# opacity = 0.8
 
 option_as_alt = "Both"

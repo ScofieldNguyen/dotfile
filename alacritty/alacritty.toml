@@ -7,9 +7,5 @@ import = [
 ]
 
 [window]
-padding.x = 10
-padding.y = 10
-
 decorations = "buttonless"
-
 option_as_alt = "Both"

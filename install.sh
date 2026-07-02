@@ -40,8 +40,6 @@ COMPONENT_SOURCE[nvim]="$DOTFILES_DIR/nvim"
 COMPONENT_TARGET[nvim]="$HOME/.config/nvim"
 COMPONENT_LABEL[nvim]="nvim (neovim)"
 
-COMPONENT_SOURCE[tmux]="$DOTFILES_DIR/tmux"
-COMPONENT_TARGET[tmux]="$HOME/.tmux"
 COMPONENT_LABEL[tmux]="tmux"
 
 COMPONENTS=(zsh alacritty aerospace nvim tmux)
@@ -182,7 +180,13 @@ echo ""
 mkdir -p "$BACKUP_DIR"
 
 for c in "${SELECTED[@]}"; do
-    backup_and_link "${COMPONENT_SOURCE[$c]}" "${COMPONENT_TARGET[$c]}" "${COMPONENT_LABEL[$c]}"
+    if [ "$c" = "tmux" ]; then
+        mkdir -p "$HOME/.config/tmux"
+        backup_and_link "$DOTFILES_DIR/tmux/.tmux.conf" "$HOME/.config/tmux/tmux.conf" "tmux (.tmux.conf)"
+        backup_and_link "$DOTFILES_DIR/tmux/.tmux.conf.local" "$HOME/.config/tmux/tmux.conf.local" "tmux (.tmux.conf.local)"
+    else
+        backup_and_link "${COMPONENT_SOURCE[$c]}" "${COMPONENT_TARGET[$c]}" "${COMPONENT_LABEL[$c]}"
+    fi
 done
 
 echo ""

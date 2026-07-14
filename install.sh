@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Dotfiles installation script
-# Installs configurations for: zsh, alacritty, aerospace, nvim, tmux
+# Installs configurations for: zsh, nvim, kitty
 # Usage:
 #   ./install.sh              # interactive selection
 #   ./install.sh zsh nvim     # install specific components
@@ -28,21 +28,15 @@ COMPONENT_SOURCE[zsh]="$DOTFILES_DIR/zsh/zshrc"
 COMPONENT_TARGET[zsh]="$HOME/.zshrc"
 COMPONENT_LABEL[zsh]="zsh (.zshrc)"
 
-COMPONENT_SOURCE[alacritty]="$DOTFILES_DIR/alacritty"
-COMPONENT_TARGET[alacritty]="$HOME/.config/alacritty"
-COMPONENT_LABEL[alacritty]="alacritty (terminal)"
-
-COMPONENT_SOURCE[aerospace]="$DOTFILES_DIR/aerospace"
-COMPONENT_TARGET[aerospace]="$HOME/.config/aerospace"
-COMPONENT_LABEL[aerospace]="aerospace (window manager)"
-
 COMPONENT_SOURCE[nvim]="$DOTFILES_DIR/nvim"
 COMPONENT_TARGET[nvim]="$HOME/.config/nvim"
 COMPONENT_LABEL[nvim]="nvim (neovim)"
 
-COMPONENT_LABEL[tmux]="tmux"
+COMPONENT_SOURCE[kitty]="$DOTFILES_DIR/kitty"
+COMPONENT_TARGET[kitty]="$HOME/.config/kitty"
+COMPONENT_LABEL[kitty]="kitty (terminal)"
 
-COMPONENTS=(zsh alacritty aerospace nvim tmux)
+COMPONENTS=(zsh nvim kitty)
 
 backup_and_link() {
     local source="$1"
@@ -180,13 +174,7 @@ echo ""
 mkdir -p "$BACKUP_DIR"
 
 for c in "${SELECTED[@]}"; do
-    if [ "$c" = "tmux" ]; then
-        mkdir -p "$HOME/.config/tmux"
-        backup_and_link "$DOTFILES_DIR/tmux/.tmux.conf" "$HOME/.config/tmux/tmux.conf" "tmux (.tmux.conf)"
-        backup_and_link "$DOTFILES_DIR/tmux/.tmux.conf.local" "$HOME/.config/tmux/tmux.conf.local" "tmux (.tmux.conf.local)"
-    else
-        backup_and_link "${COMPONENT_SOURCE[$c]}" "${COMPONENT_TARGET[$c]}" "${COMPONENT_LABEL[$c]}"
-    fi
+    backup_and_link "${COMPONENT_SOURCE[$c]}" "${COMPONENT_TARGET[$c]}" "${COMPONENT_LABEL[$c]}"
 done
 
 echo ""

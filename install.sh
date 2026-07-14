@@ -20,21 +20,29 @@ BOLD='\033[1m'
 NC='\033[0m'
 
 # Available components: name -> source:target
-declare -A COMPONENT_SOURCE
-declare -A COMPONENT_TARGET
-declare -A COMPONENT_LABEL
+get_source() {
+    case "$1" in
+        zsh)   echo "$DOTFILES_DIR/zsh/zshrc" ;;
+        nvim)  echo "$DOTFILES_DIR/nvim" ;;
+        kitty) echo "$DOTFILES_DIR/kitty" ;;
+    esac
+}
 
-COMPONENT_SOURCE[zsh]="$DOTFILES_DIR/zsh/zshrc"
-COMPONENT_TARGET[zsh]="$HOME/.zshrc"
-COMPONENT_LABEL[zsh]="zsh (.zshrc)"
+get_target() {
+    case "$1" in
+        zsh)   echo "$HOME/.zshrc" ;;
+        nvim)  echo "$HOME/.config/nvim" ;;
+        kitty) echo "$HOME/.config/kitty" ;;
+    esac
+}
 
-COMPONENT_SOURCE[nvim]="$DOTFILES_DIR/nvim"
-COMPONENT_TARGET[nvim]="$HOME/.config/nvim"
-COMPONENT_LABEL[nvim]="nvim (neovim)"
-
-COMPONENT_SOURCE[kitty]="$DOTFILES_DIR/kitty"
-COMPONENT_TARGET[kitty]="$HOME/.config/kitty"
-COMPONENT_LABEL[kitty]="kitty (terminal)"
+get_label() {
+    case "$1" in
+        zsh)   echo "zsh (.zshrc)" ;;
+        nvim)  echo "nvim (neovim)" ;;
+        kitty) echo "kitty (terminal)" ;;
+    esac
+}
 
 COMPONENTS=(zsh nvim kitty)
 
@@ -84,9 +92,9 @@ interactive_select() {
             local mark="[ ]"
             [ "${choices[$i]}" = "on" ] && mark="[x]"
             if [ "$i" -eq "$cursor" ]; then
-                echo -e "\r${CYAN}> $mark ${COMPONENT_LABEL[$c]}${NC}"
+                echo -e "\r${CYAN}> $mark $(get_label "$c")${NC}"
             else
-                echo -e "\r  $mark ${COMPONENT_LABEL[$c]}"
+                echo -e "\r  $mark $(get_label "$c")"
             fi
         done
     }
@@ -174,7 +182,7 @@ echo ""
 mkdir -p "$BACKUP_DIR"
 
 for c in "${SELECTED[@]}"; do
-    backup_and_link "${COMPONENT_SOURCE[$c]}" "${COMPONENT_TARGET[$c]}" "${COMPONENT_LABEL[$c]}"
+    backup_and_link "$(get_source "$c")" "$(get_target "$c")" "$(get_label "$c")"
 done
 
 echo ""

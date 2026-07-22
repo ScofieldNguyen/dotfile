@@ -29,7 +29,6 @@ require("lazy").setup({
 	{ import = "plugin.autopairs" },
 	{ import = "plugin.autotag" },
 	{ import = "plugin.surround" },
-	{ import = "plugin.comment" },
 	{ import = "plugin.terminal" },
 	{ import = "plugin.tmux-navigation" },
 	{ import = "plugin.window-picker" },

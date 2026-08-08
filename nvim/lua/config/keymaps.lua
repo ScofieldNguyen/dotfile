@@ -11,12 +11,6 @@ keymap.set("n", "<C-s>", ":w<CR>", { desc = "Save file" })
 keymap.set("i", "<C-s>", "<Esc>:w<CR>a", { desc = "Save file" })
 keymap.set("v", "<C-s>", "<Esc>:w<CR>gv", { desc = "Save file" })
 
--- Window navigation
-keymap.set("n", "<C-h>", "<C-w>h")
-keymap.set("n", "<C-j>", "<C-w>j")
-keymap.set("n", "<C-k>", "<C-w>k")
-keymap.set("n", "<C-l>", "<C-w>l")
-
 -- Neo-tree
 keymap.set("n", "<C-n>", "<cmd>Neotree toggle<cr>", { desc = "Toggle Neo-tree" })
 

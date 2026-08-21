@@ -31,4 +31,5 @@ require("lazy").setup({
 	{ import = "plugin.surround" },
 	{ import = "plugin.window-picker" },
 	{ import = "plugin.kitty-navigation" },
+	{ import = "plugin.org" },
 })

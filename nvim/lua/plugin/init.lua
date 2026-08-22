@@ -21,7 +21,6 @@ require("lazy").setup({
 	{ import = "plugin.lsp" },
 	{ import = "plugin.completion" },
 	{ import = "plugin.windsurf" },
-	{ import = "plugin.harpoon" },
 	{ import = "plugin.formatting" },
 	{ import = "plugin.gitsigns" },
 	{ import = "plugin.linting" },

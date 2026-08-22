@@ -13,6 +13,11 @@ return {
 						treesitter = false,
 					},
 				},
+				pickers = {
+					live_grep = {
+						additional_args = { "--fixed-strings" },
+					},
+				},
 			})
 		end,
 	},

@@ -20,7 +20,6 @@ require("lazy").setup({
 	{ import = "plugin.telescope" },
 	{ import = "plugin.lsp" },
 	{ import = "plugin.completion" },
-	{ import = "plugin.harpoon" },
 	{ import = "plugin.formatting" },
 	{ import = "plugin.gitsigns" },
 	{ import = "plugin.linting" },

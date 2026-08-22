@@ -17,7 +17,7 @@ keymap.set("n", "<C-n>", "<cmd>Neotree toggle<cr>", { desc = "Toggle Neo-tree" }
 -- Telescope
 keymap.set("n", "<C-p>", "<cmd>Telescope find_files<cr>", { desc = "Find files" })
 keymap.set("n", "<leader>sf", "<cmd>Telescope live_grep<cr>", { desc = "Live grep" })
-keymap.set("n", "<leader>sb", "<cmd>Telescope buffers<cr>", { desc = "Find buffers" })
+keymap.set("n", "<C-e>", "<cmd>Telescope buffers<cr>", { desc = "Find buffers" })
 keymap.set("n", "<leader>sh", "<cmd>Telescope help_tags<cr>", { desc = "Help tags" })
 keymap.set("n", "<leader>ss", "<cmd>Telescope lsp_document_symbols<cr>", { desc = "Document symbols" })
 keymap.set("n", "<leader>sS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", { desc = "Workspace symbols" })

@@ -80,6 +80,9 @@ keymap.set("t", "<C-t>", "<cmd>lua _float_toggle()<cr>", { desc = "Toggle floati
 -- gco - add comment below line
 -- gcO - add comment above line
 
+-- Org
+keymap.set("n", "<leader>os", "<cmd>Telescope orgmode search_headings<cr>", { desc = "Search org headings" })
+
 -- Git
 keymap.set("n", "<leader>gg", "<cmd>LazyGit<cr>", { desc = "LazyGit" })
 keymap.set("n", "<leader>gp", "<cmd>Gitsigns preview_hunk<cr>", { desc = "Preview git hunk" })

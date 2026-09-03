@@ -8,7 +8,13 @@ return {
 		config = function()
 			require("telescope").setup({
 				defaults = {
-					path_display = { "smart" },
+					layout_strategy = "vertical",
+					layout_config = {
+						width = 0.8,
+						height = 0.9,
+						preview_height = 0.6,
+						preview_cutoff = 40,
+					},
 					preview = {
 						treesitter = false,
 					},

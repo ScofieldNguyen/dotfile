@@ -64,6 +64,11 @@ end, { desc = "Toggle linting" })
 keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostics" })
 keymap.set("n", "[d", vim.diagnostic.goto_prev, { desc = "Previous diagnostic" })
 keymap.set("n", "]d", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+keymap.set("n", "<leader>xd", function()
+	vim.diagnostic.setqflist()
+	vim.cmd("copen")
+end, { desc = "Diagnostics to quickfix" })
+keymap.set("n", "<leader>sd", "<cmd>Telescope diagnostics<cr>", { desc = "Search diagnostics" })
 
 -- Terminal
 keymap.set("n", "<C-c>", "<cmd>lua _claude_toggle()<cr>", { desc = "Toggle Claude terminal" })

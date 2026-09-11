@@ -11,8 +11,8 @@ keymap.set("n", "<C-s>", ":w<CR>", { desc = "Save file" })
 keymap.set("i", "<C-s>", "<Esc>:w<CR>a", { desc = "Save file" })
 keymap.set("v", "<C-s>", "<Esc>:w<CR>gv", { desc = "Save file" })
 
--- Neo-tree
-keymap.set("n", "<C-n>", "<cmd>Neotree toggle<cr>", { desc = "Toggle Neo-tree" })
+-- Oil
+keymap.set("n", "-", "<cmd>lua require('oil').open()<cr>", { desc = "Open Oil" })
 
 -- Telescope
 keymap.set("n", "<C-p>", "<cmd>Telescope find_files<cr>", { desc = "Find files" })
@@ -23,6 +23,8 @@ keymap.set("n", "<leader>ss", "<cmd>Telescope lsp_document_symbols<cr>", { desc 
 keymap.set("n", "<leader>sS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", { desc = "Workspace symbols" })
 
 -- LSP
+keymap.set("n", "<C-LeftMouse>", "<C-LeftMouse><cmd>lua vim.lsp.buf.definition()<cr>", { desc = "Go to definition (mouse)" })
+keymap.set("n", "<2-LeftMouse>", "<LeftMouse>*", { desc = "Search word under cursor (mouse)" })
 keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
 keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Go to implementation" })
@@ -105,3 +107,7 @@ keymap.set("n", "<leader>x", "<cmd>bd<cr>", { desc = "Close buffer" })
 
 -- paste without losing content
 vim.keymap.set("x", "p", '"_dP', { noremap = true, silent = true })
+
+-- Center screen on search jumps
+keymap.set("n", "n", "nzz", { desc = "Next search result (centered)" })
+keymap.set("n", "N", "Nzz", { desc = "Previous search result (centered)" })

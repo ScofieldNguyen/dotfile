@@ -14,7 +14,7 @@ vim.opt.rtp:prepend(lazypath)
 
 -- Load plugins
 require("lazy").setup({
-	{ import = "plugin.neo-tree" },
+	{ import = "plugin.oil" },
 	{ import = "plugin.colorscheme" },
 	{ import = "plugin.treesitter" },
 	{ import = "plugin.telescope" },

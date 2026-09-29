@@ -32,4 +32,5 @@ require("lazy").setup({
 	{ import = "plugin.kitty-navigation" },
 	{ import = "plugin.org" },
 	{ import = "plugin.smear-cursor" },
+	{ import = "plugin.http-client" },
 })

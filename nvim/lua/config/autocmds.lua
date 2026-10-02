@@ -14,7 +14,9 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 			"Pmenu",
 		}
 		for _, group in ipairs(groups) do
-			vim.api.nvim_set_hl(0, group, { bg = "none" })
+			local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
+			hl.bg = "none"
+			vim.api.nvim_set_hl(0, group, hl)
 		end
 	end,
 })

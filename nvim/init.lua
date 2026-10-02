@@ -3,5 +3,5 @@ require("config.keymaps")
 require("config.autocmds")
 require("plugin")
 
--- Default colorscheme
-vim.cmd([[colorscheme gruvbox]])
+-- Colors follow kitty's theme (browse with `kitten themes`, then :ThemeSync or refocus)
+require("config.kitty-theme").setup()

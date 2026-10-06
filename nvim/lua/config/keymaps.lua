@@ -104,6 +104,8 @@ keymap.set("n", "[c", "<cmd>Gitsigns prev_hunk<cr>", { desc = "Previous git hunk
 keymap.set("n", "<S-h>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Previous buffer" })
 keymap.set("n", "<S-l>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next buffer" })
 keymap.set("n", "<leader>x", "<cmd>bd<cr>", { desc = "Close buffer" })
+keymap.set("n", "<leader>x", "<cmd>bd<cr>", { desc = "Close current buffer" })
+keymap.set("n", "<leader>X", "<cmd>BufferLineCloseOthers<cr>", { desc = "Close other buffers" })
 
 -- paste without losing content
 vim.keymap.set("x", "p", '"_dP', { noremap = true, silent = true })

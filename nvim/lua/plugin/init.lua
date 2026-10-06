@@ -33,4 +33,5 @@ require("lazy").setup({
 	{ import = "plugin.org" },
 	{ import = "plugin.smear-cursor" },
 	{ import = "plugin.http-client" },
+	{ import = "plugin.bufferline" },
 })

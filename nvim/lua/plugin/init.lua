@@ -30,7 +30,6 @@ require("lazy").setup({
 	{ import = "plugin.window-picker" },
 	{ import = "plugin.kitty-navigation" },
 	{ import = "plugin.org" },
-	{ import = "plugin.smear-cursor" },
 	{ import = "plugin.http-client" },
 	{ import = "plugin.bufferline" },
 	{ import = "plugin.leap" },

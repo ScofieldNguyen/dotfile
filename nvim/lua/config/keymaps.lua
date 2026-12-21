@@ -19,12 +19,11 @@ keymap.set("n", "<C-p>", "<cmd>Telescope find_files<cr>", { desc = "Find files" 
 keymap.set("n", "<leader>sf", "<cmd>Telescope live_grep<cr>", { desc = "Live grep" })
 keymap.set("n", "<C-e>", "<cmd>Telescope buffers<cr>", { desc = "Find buffers" })
 keymap.set("n", "<leader>sh", "<cmd>Telescope help_tags<cr>", { desc = "Help tags" })
+keymap.set("n", "<leader>sk", "<cmd>Telescope keymaps<cr>", { desc = "Search keymaps" })
 keymap.set("n", "<leader>ss", "<cmd>Telescope lsp_document_symbols<cr>", { desc = "Document symbols" })
 keymap.set("n", "<leader>sS", "<cmd>Telescope lsp_dynamic_workspace_symbols<cr>", { desc = "Workspace symbols" })
 
 -- LSP
-keymap.set("n", "<C-LeftMouse>", "<C-LeftMouse><cmd>lua vim.lsp.buf.definition()<cr>", { desc = "Go to definition (mouse)" })
-keymap.set("n", "<2-LeftMouse>", "<LeftMouse>*", { desc = "Search word under cursor (mouse)" })
 keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "Go to declaration" })
 keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "Go to implementation" })
@@ -112,3 +111,22 @@ vim.keymap.set("x", "p", '"_dP', { noremap = true, silent = true })
 -- Center screen on search jumps
 keymap.set("n", "n", "nzz", { desc = "Next search result (centered)" })
 keymap.set("n", "N", "Nzz", { desc = "Previous search result (centered)" })
+
+-- DAP (debugger)
+keymap.set("n", "<leader>db", "<cmd>lua require('dap').toggle_breakpoint()<cr>", { desc = "Toggle breakpoint" })
+keymap.set(
+	"n",
+	"<leader>dB",
+	"<cmd>lua require('dap').set_breakpoint(vim.fn.input('Condition: '))<cr>",
+	{ desc = "Conditional breakpoint" }
+)
+keymap.set("n", "<leader>dc", "<cmd>lua require('dap').continue()<cr>", { desc = "Continue" })
+keymap.set("n", "<leader>ds", "<cmd>lua require('dap').step_over()<cr>", { desc = "Step over" })
+keymap.set("n", "<leader>di", "<cmd>lua require('dap').step_into()<cr>", { desc = "Step into" })
+keymap.set("n", "<leader>do", "<cmd>lua require('dap').step_out()<cr>", { desc = "Step out" })
+keymap.set("n", "<leader>dr", "<cmd>lua require('dap').repl.open()<cr>", { desc = "Open REPL" })
+keymap.set("n", "<leader>dt", "<cmd>lua require('dap').terminate()<cr>", { desc = "Terminate" })
+keymap.set("n", "<leader>du", "<cmd>lua require('dapui').toggle()<cr>", { desc = "Toggle DAP UI" })
+-- Go-specific: run test under cursor / run last test
+keymap.set("n", "<leader>dgt", "<cmd>lua require('dap-go').debug_test()<cr>", { desc = "Debug Go test" })
+keymap.set("n", "<leader>dgl", "<cmd>lua require('dap-go').debug_last_test()<cr>", { desc = "Debug last Go test" })

@@ -4,6 +4,7 @@ return {
 		branch = "0.1.x",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
+			"nvim-telescope/telescope-ui-select.nvim",
 		},
 		config = function()
 			require("telescope").setup({
@@ -12,8 +13,10 @@ return {
 					layout_config = {
 						width = 0.8,
 						height = 0.9,
-						preview_height = 0.6,
 						preview_cutoff = 40,
+						vertical = {
+							preview_height = 0.6,
+						},
 					},
 					preview = {
 						treesitter = false,
@@ -24,7 +27,15 @@ return {
 						additional_args = { "--fixed-strings" },
 					},
 				},
+				extensions = {
+					["ui-select"] = {
+						require("telescope.themes").get_dropdown({
+							layout_config = { width = 0.5, height = 0.4 },
+						}),
+					},
+				},
 			})
+			require("telescope").load_extension("ui-select")
 		end,
 	},
 }

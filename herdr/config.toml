@@ -1,0 +1,55 @@
+onboarding = false
+
+[ui]
+status_indicators = "symbols"
+pane_gaps = false
+
+[ui.toast]
+delivery = "system"
+
+[theme]
+name = "one-dark"
+auto_switch = false
+
+[keys]
+split_vertical = ""
+split_horizontal = ""
+new_tab = "ctrl+t"
+close_tab = "ctrl+x"
+rename_tab = "ctrl+comma"
+workspace_picker = "ctrl+w"
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
+next_agent = "ctrl+shift+j"
+previous_agent = "ctrl+shift+k"
+switch_tab = "ctrl+1..9"
+
+[[keys.command]]
+key = "ctrl+slash"
+type = "shell"
+command = "herdr-navigator split right"
+
+[[keys.command]]
+key = "ctrl+minus"
+type = "shell"
+command = "herdr-navigator split down"
+
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "herdr-navigator dispatch left"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "herdr-navigator dispatch down"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "herdr-navigator dispatch up"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "herdr-navigator dispatch right"

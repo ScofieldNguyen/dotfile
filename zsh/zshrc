@@ -10,6 +10,10 @@ eval "$(pyenv init --path)"
 eval "$(pyenv init -)"
 eval "$(pyenv virtualenv-init -)"
 
+
+# nvim as default editor
+export EDITOR=nvim
+
 # Download Znap, if it's not there yet.
 [[ -r ~/Repos/znap/znap.zsh ]] ||
     git clone --depth 1 -- \
@@ -157,5 +161,11 @@ alias homelab="xfreerdp /u:scofieldnguyen /v:192.168.1.5 /size:1024x768 +clipboa
 # opencode
 export PATH=/Users/scofieldnguyen/.opencode/bin:$PATH
 
+# neovide
+export PATH="/opt/homebrew/Caskroom/neovide-app/0.15.0/Neovide.app/Contents/MacOS:$PATH"
+
 # Generated for envman. Do not edit.
 [ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
+
+[[ -s "/Users/scofieldnguyen/.gvm/scripts/gvm" ]] && source "/Users/scofieldnguyen/.gvm/scripts/gvm"
+export PATH=$PATH:$HOME/.maestro/bin

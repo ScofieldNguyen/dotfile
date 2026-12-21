@@ -28,9 +28,11 @@ require("lazy").setup({
 	{ import = "plugin.autotag" },
 	{ import = "plugin.surround" },
 	{ import = "plugin.window-picker" },
-	{ import = "plugin.kitty-navigation" },
+	{ import = "plugin.herdr" },
 	{ import = "plugin.org" },
 	{ import = "plugin.http-client" },
 	{ import = "plugin.bufferline" },
 	{ import = "plugin.leap" },
+	{ import = "plugin.dap" },
+	{ import = "plugin.indent-blankline" },
 })

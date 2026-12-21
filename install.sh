@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Dotfiles installation script
-# Installs configurations for: zsh, nvim, kitty
+# Installs configurations for: zsh, nvim, alacritty, herdr
 # Usage:
 #   ./install.sh              # interactive selection
 #   ./install.sh zsh nvim     # install specific components
@@ -22,29 +22,32 @@ NC='\033[0m'
 # Available components: name -> source:target
 get_source() {
     case "$1" in
-        zsh)   echo "$DOTFILES_DIR/zsh/zshrc" ;;
-        nvim)  echo "$DOTFILES_DIR/nvim" ;;
-        kitty) echo "$DOTFILES_DIR/kitty" ;;
+        zsh)       echo "$DOTFILES_DIR/zsh/zshrc" ;;
+        nvim)      echo "$DOTFILES_DIR/nvim" ;;
+        alacritty) echo "$DOTFILES_DIR/alacritty" ;;
+        herdr)     echo "$DOTFILES_DIR/herdr/config.toml" ;;
     esac
 }
 
 get_target() {
     case "$1" in
-        zsh)   echo "$HOME/.zshrc" ;;
-        nvim)  echo "$HOME/.config/nvim" ;;
-        kitty) echo "$HOME/.config/kitty" ;;
+        zsh)       echo "$HOME/.zshrc" ;;
+        nvim)      echo "$HOME/.config/nvim" ;;
+        alacritty) echo "$HOME/.config/alacritty" ;;
+        herdr)     echo "$HOME/.config/herdr/config.toml" ;;
     esac
 }
 
 get_label() {
     case "$1" in
-        zsh)   echo "zsh (.zshrc)" ;;
-        nvim)  echo "nvim (neovim)" ;;
-        kitty) echo "kitty (terminal)" ;;
+        zsh)       echo "zsh (.zshrc)" ;;
+        nvim)      echo "nvim (neovim)" ;;
+        alacritty) echo "alacritty (terminal)" ;;
+        herdr)     echo "herdr (terminal workspace manager)" ;;
     esac
 }
 
-COMPONENTS=(zsh nvim kitty)
+COMPONENTS=(zsh nvim alacritty herdr)
 
 backup_and_link() {
     local source="$1"

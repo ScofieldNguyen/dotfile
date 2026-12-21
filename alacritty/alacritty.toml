@@ -1,0 +1,35 @@
+[font]
+size = 11.0
+normal = { family = "ComicShannsMono Nerd Font", style = "Regular" }
+
+[colors.primary]
+background = "#193549"
+foreground = "#FFFFFF"
+
+[colors.cursor]
+text = "#1C1C1C"
+cursor = "#FFC600"
+
+[colors.selection]
+text = "#FFFFFF"
+background = "#185294"
+
+[colors.normal]
+black = "#1C1C1C"
+red = "#FF8080"
+green = "#3AD900"
+yellow = "#FFC600"
+blue = "#00AAFF"
+magenta = "#FF628C"
+cyan = "#80FCFF"
+white = "#FFFFFF"
+
+[colors.bright]
+black = "#9E9E9E"
+red = "#FFB3B3"
+green = "#88FF88"
+yellow = "#FF9A00"
+blue = "#0050A4"
+magenta = "#EE80E1"
+cyan = "#8fbfdc"
+white = "#BCBCBC"
